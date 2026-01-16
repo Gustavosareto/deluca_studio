@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Online | Deluca Studio</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body style="background-color: #fdfdfd;">
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="assets/img/logo.jpg" alt="Deluca Studio Logo">
+                    <span>Deluca Studio</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="agendamento.html">Agendamento</a></li>
+                </ul>
+                <a href="agendamento.html" class="btn btn-primary">Agendar Agora</a>
+            </nav>
+        </div>
+    </header>
+
+    <section style="padding-top: 140px; padding-bottom: 80px;">
+        <div class="container" style="max-width: 1000px;">
+            <div class="booking-flow">
+                <!-- Step Indicator Removed -->
+
+
+                <!-- Step 1: Services -->
+                <div class="booking-step active" id="step1">
+                    <h3>Escolha seus Serviços</h3>
+                    <p class="step-subtitle">Selecione um ou mais procedimentos para o seu momento de cuidado</p>
+
+                    <div class="service-selection">
+                        <div class="select-card" onclick="toggleService(this)">
+                            <h4>Extensão de Cílios</h4>
+                            <p>O olhar que você sempre sonhou</p>
+                        </div>
+                        <div class="select-card" onclick="toggleService(this)">
+                            <h4>Sobrancelhas & Design</h4>
+                            <p>Arqueamento e harmonia facial</p>
+                        </div>
+                        <div class="select-card" onclick="toggleService(this)">
+                            <h4>Brow Lamination</h4>
+                            <p>Fios alinhados e modernos</p>
+                        </div>
+                        <div class="select-card" onclick="toggleService(this)">
+                            <h4>Limpeza de Pele</h4>
+                            <p>Saúde e brilho natural</p>
+                        </div>
+                        <div class="select-card" onclick="toggleService(this)">
+                            <h4>Microagulhamento</h4>
+                            <p>Rejuvenescimento profundo</p>
+                        </div>
+                        <div class="select-card" onclick="toggleService(this)">
+                            <h4>Fox Eyes</h4>
+                            <p>Design sensual e sofisticado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Professional -->
+                <div class="booking-step" id="step2">
+                    <h3>Escolha o Especialista</h3>
+                    <p class="step-subtitle">Nossos profissionais estão prontos para realçar sua beleza</p>
+
+                    <div class="service-selection">
+                        <div class="select-card" onclick="selectProfessional(this)">
+                            <h4>Jeh Deluca</h4>
+                            <p>Especialista Principal</p>
+                        </div>
+                        <div class="select-card" onclick="selectProfessional(this)">
+                            <h4>Ana Paula</h4>
+                            <p>Especialista em Cílios</p>
+                        </div>
+                        <div class="select-card" onclick="selectProfessional(this)">
+                            <h4>Mariana Silva</h4>
+                            <p>Estética & SkinCare</p>
+                        </div>
+                        <div class="select-card" onclick="selectProfessional(this)">
+                            <h4>Equipe Deluca</h4>
+                            <p>Primeiro disponível</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Date & Time -->
+                <div class="booking-step" id="step3">
+                    <h3>Data & Horário</h3>
+                    <p class="step-subtitle">Selecione o melhor momento para sua visita</p>
+
+                    <div class="booking-calendar-wrapper">
+                        <label
+                            style="font-size: 13px; text-transform: uppercase; color: var(--primary-gold); letter-spacing: 1px; font-weight: 600; display: block; margin-bottom: 10px;">Próximos
+                            Dias</label>
+
+                        <!-- Custom Calendar Strip Wrapper -->
+                        <div class="calendar-wrapper">
+                            <button class="calendar-nav prev" onclick="scrollCalendar(-1)">&#10094;</button>
+                            <div class="calendar-container" id="calendar-strip">
+                                <!-- Days injected via JS -->
+                            </div>
+                            <button class="calendar-nav next" onclick="scrollCalendar(1)">&#10095;</button>
+                        </div>
+
+                        <div class="date-input-wrapper">
+                            <input type="date" id="booking-date" required>
+                        </div>
+
+                        <label
+                            style="font-size: 13px; text-transform: uppercase; color: var(--primary-gold); letter-spacing: 1px; font-weight: 600; display: block; margin-bottom: 20px;">Horários
+                            Disponíveis</label>
+                        <div class="time-grid">
+                            <div class="time-slot" onclick="selectTime(this)">09:00</div>
+                            <div class="time-slot" onclick="selectTime(this)">10:00</div>
+                            <div class="time-slot" onclick="selectTime(this)">11:00</div>
+                            <div class="time-slot" onclick="selectTime(this)">13:00</div>
+                            <div class="time-slot" onclick="selectTime(this)">14:00</div>
+                            <div class="time-slot" onclick="selectTime(this)">15:00</div>
+                            <div class="time-slot" onclick="selectTime(this)">16:00</div>
+                            <div class="time-slot" onclick="selectTime(this)">17:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="booking-step" id="step4">
+                    <h3>Finalizar Reserva</h3>
+                    <p class="step-subtitle">Confira os detalhes e confirme seu agendamento</p>
+
+                    <div class="summary-card" id="booking-summary">
+                        <!-- Summary injected via JS -->
+                    </div>
+
+                    <div style="margin-top: 40px; display: grid; gap: 20px;">
+                        <input type="text" placeholder="Seu Nome Completo"
+                            style="width: 100%; padding: 18px; border-radius: 12px; border: 1px solid #eee; background: #fff; font-family: inherit;">
+                        <input type="tel" placeholder="WhatsApp para contato"
+                            style="width: 100%; padding: 18px; border-radius: 12px; border: 1px solid #eee; background: #fff; font-family: inherit;">
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="booking-nav">
+                    <button class="btn btn-outline" id="prevBtn" onclick="prevStep()"
+                        style="visibility: hidden; padding: 12px 30px;">Anterior</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextStep()"
+                        style="padding: 12px 40px;">Próximo Passo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Modal -->
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-card">
+            <div class="modal-icon">✨</div>
+            <h3 id="modalTitle">Atenção</h3>
+            <p id="modalMessage">Mensagem aqui.</p>
+            <button class="modal-btn" onclick="closeModal()">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-left reveal">
+                <a href="#" class="logo">
+                    <img src="assets/img/logo.jpg" alt="Deluca Studio Logo">
+                    <span>Deluca Studio</span>
+                </a>
+                <div style="margin-top: 30px;">
+                    <p><strong>Localização:</strong></p>
+                    <p>R. 2000, 780 - Sala 02</p>
+                    <p>Centro, Balneário Camboriú - SC</p>
+                    <p>88330-466</p>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>Contato:</strong></p>
+                    <div class="footer-socials">
+                        <a href="https://wa.me/5547997687441" target="_blank" class="whatsapp" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/delucastudiobeauty" target="_blank" class="instagram"
+                            title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-right reveal">
+                <a href="https://maps.app.goo.gl/P5Qtn3dpfjpL8deD9" target="_blank">
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14223.869466476879!2d-48.6293427!3d-27.0016147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd60c978f83591c34%3A0xd60c978f83591c34!2sDeluca%20Studio%20Beauty%20-%20Extens%C3%A3o%20de%20C%C3%ADlios!5e0!3m2!1spt-BR!2sbr!4v1705353000000!5m2!1spt-BR!2sbr"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </a>
+                <p style="text-align: right; margin-top: 10px; font-size: 13px;">
+                    <a href="https://www.google.com/maps/search/Deluca+Studio+Beauty+-+Extensão+de+Cílios/@-26.993427,-48.6366166,17z"
+                        target="_blank" style="color: var(--primary-gold); font-weight: 500;">
+                        ➜ Abrir no Google Maps
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 <span style="color: var(--primary-gold); font-weight: 600;">Deluca Studio</span> Beauty.
+                Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        let bookingData = {
+            services: [],
+            professional: '',
+            date: '',
+            time: ''
+        };
+
+        function showAlert(title, message) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('customModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('active');
+        }
+
+        function toggleService(el) {
+            const serviceName = el.querySelector('h4').innerText;
+            if (el.classList.contains('selected')) {
+                el.classList.remove('selected');
+                bookingData.services = bookingData.services.filter(s => s !== serviceName);
+            } else {
+                el.classList.add('selected');
+                bookingData.services.push(serviceName);
+            }
+        }
+
+        // Initialize Calendar
+        function initCalendar() {
+            const strip = document.getElementById('calendar-strip');
+            if (!strip) return;
+            const today = new Date();
+            const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+            strip.innerHTML = '';
+
+            // Show more days now that we have navigation (e.g., 30 days)
+            for (let i = 0; i < 30; i++) {
+                const date = new Date();
+                date.setDate(today.getDate() + i);
+
+                const dayName = days[date.getDay()];
+                const dayNum = date.getDate();
+                const fullDate = date.toISOString().split('T')[0];
+
+                const dateEl = document.createElement('div');
+                dateEl.className = 'date-day';
+                dateEl.innerHTML = `
+                    <span class="day-name">${dayName}</span>
+                    <span class="day-number">${dayNum}</span>
+                `;
+
+                dateEl.onclick = () => {
+                    document.querySelectorAll('.date-day').forEach(d => d.classList.remove('selected'));
+                    dateEl.classList.add('selected');
+                    bookingData.date = fullDate;
+                    document.getElementById('booking-date').value = fullDate;
+                };
+
+                strip.appendChild(dateEl);
+            }
+        }
+
+        function scrollCalendar(direction) {
+            const strip = document.getElementById('calendar-strip');
+            const scrollAmount = 250;
+            strip.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        initCalendar();
+
+        function selectProfessional(el) {
+            document.querySelectorAll('#step2 .select-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            bookingData.professional = el.querySelector('h4').innerText;
+        }
+
+        function selectTime(el) {
+            document.querySelectorAll('.time-grid .time-slot').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            bookingData.time = el.innerText;
+        }
+
+        function updateSummary() {
+            bookingData.date = document.getElementById('booking-date').value;
+            const summary = document.getElementById('booking-summary');
+
+            let formattedDate = 'Não selecionada';
+            if (bookingData.date) {
+                const [year, month, day] = bookingData.date.split('-');
+                formattedDate = `${day}/${month}/${year}`;
+            }
+
+            summary.innerHTML = `
+                <div class="summary-item">
+                    <span class="label">Serviços</span>
+                    <span class="value">${bookingData.services.length > 0 ? bookingData.services.join(', ') : 'Pendente'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Profissional</span>
+                    <span class="value">${bookingData.professional || 'Pendente'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Data escolhida</span>
+                    <span class="value">${formattedDate}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Horário</span>
+                    <span class="value">${bookingData.time || 'Pendente'}</span>
+                </div>
+            `;
+        }
+
+        function nextStep() {
+            if (currentStep === 1) {
+                if (bookingData.services.length === 0) {
+                    showAlert('Ops!', 'Por favor, selecione pelo menos um serviço para continuar seu agendamento.');
+                    return;
+                }
+            } else if (currentStep === 2) {
+                if (!bookingData.professional) {
+                    showAlert('Escolha sua Especialista', 'É importante selecionar quem irá cuidar de você para prosseguirmos.');
+                    return;
+                }
+            } else if (currentStep === 3) {
+                if (!bookingData.date || !bookingData.time) {
+                    showAlert('Quase lá!', 'Selecione uma data e um horário disponível em nossa agenda.');
+                    return;
+                }
+            }
+
+            if (currentStep < 4) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+
+                if (currentStep === 4) {
+                    updateSummary();
+                    document.getElementById('nextBtn').innerText = 'Confirmar Agendamento';
+                } else {
+                    document.getElementById('nextBtn').innerText = 'Próximo Passo';
+                }
+
+                document.getElementById('prevBtn').style.visibility = 'visible';
+                window.scrollTo(0, 0);
+            } else {
+                // Final validation
+                const nameInput = document.querySelector('input[placeholder="Seu Nome Completo"]');
+                const phoneInput = document.querySelector('input[placeholder="WhatsApp para contato"]');
+
+                if (!nameInput.value || !phoneInput.value) {
+                    showAlert('Dados Faltando', 'Por favor, informe seu nome e telefone para que possamos confirmar sua reserva.');
+                    return;
+                }
+
+                showAlert('Sucesso! ✨', 'Sua reserva foi enviada! Em instantes entraremos em contato via WhatsApp para confirmar.');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 3000);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+
+                if (currentStep === 1) {
+                    document.getElementById('prevBtn').style.visibility = 'hidden';
+                }
+
+                document.getElementById('nextBtn').innerText = 'Próximo Passo';
+                window.scrollTo(0, 0);
+            }
+        }
+    </script>
+</body>
+
+</html>
